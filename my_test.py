@@ -1,4 +1,5 @@
 from max_even_squared import max_even_squared   #import the function to be tested
+import pytest
 
 def test_regular_case():                                
     assert max_even_squared([1, 2, 3, 4]) == 16            
@@ -12,10 +13,13 @@ def test_no_even_numbers():
 
 # complete the following test methods
 def test_not_a_list():
-    ### YOUR CODE HERE ###
+    with pytest.raises(TypeError, match="not a list"):
+        max_even_squared("apple")
 
 def test_non_integer_in_list():
-    ### YOUR CODE HERE ###
+    with pytest.raises(TypeError, match="only integers are allowed"):
+        max_even_squared([1, 3, "apple"])
 
 def test_empty_list():
-    ### YOUR CODE HERE ###
+    with pytest.raises(ValueError, match="no even numbers found"):
+        max_even_squared([])
